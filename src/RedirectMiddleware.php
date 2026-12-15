@@ -304,9 +304,8 @@ class RedirectMiddleware
         ResponseInterface $response
     ): array {
         $statusCode = $response->getStatusCode();
-        if ($statusCode !== 303
-            && ($statusCode > 302 || $options['allow_redirects']['strict'])
-        ) {
+        $preservesBody = $statusCode !== 303 && $statusCode > 302;
+        if ($preservesBody) {
             return [];
         }
 
